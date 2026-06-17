@@ -1,0 +1,88 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --bg: #fff6ee;
+  --surface: #fce4d2;
+  --surface-2: #f6d4bd;
+  --border: #ead0b8;
+  --text: #1f2540;
+  --text-muted: #5b6485;
+  --accent: #ff8b5e;
+  --accent-hover: #ef7849;
+  --accent-contrast: #ffffff;
+  --accent-2: #3d4a7a;
+  --red: #c8412c;
+  --shadow: 0 8px 24px -12px rgba(31, 37, 64, 0.18);
+  --shadow-lift: 0 14px 32px -14px rgba(31, 37, 64, 0.28);
+}
+
+.dark {
+  --bg: #0f1428;
+  --surface: #1b2240;
+  --surface-2: #252d52;
+  --border: #2f3760;
+  --text: #fce4d2;
+  --text-muted: #8fa0d4;
+  --accent: #ffa882;
+  --accent-hover: #ffb898;
+  --accent-contrast: #0f1428;
+  --accent-2: #8fa0d4;
+  --red: #ff8270;
+  --shadow: 0 8px 24px -12px rgba(0, 0, 0, 0.5);
+  --shadow-lift: 0 14px 32px -14px rgba(0, 0, 0, 0.65);
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-border: var(--border);
+  --color-text: var(--text);
+  --color-text-muted: var(--text-muted);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-contrast: var(--accent-contrast);
+  --color-accent-2: var(--accent-2);
+  --color-red: var(--red);
+  --font-display: "Fraunces", ui-serif, Georgia, serif;
+  --font-sans: "Inter", system-ui, sans-serif;
+}
+
+html { color-scheme: light; }
+html.dark { color-scheme: dark; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  transition: background-color 200ms ease, color 200ms ease;
+  margin: 0;
+}
+
+::selection { background: var(--accent); color: var(--accent-contrast); }
+
+@keyframes hint-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 var(--accent), var(--shadow-lift); transform: translateY(0); }
+  50% { box-shadow: 0 0 0 6px color-mix(in oklab, var(--accent) 30%, transparent), var(--shadow-lift); transform: translateY(-2px); }
+}
+.hint-pulse { animation: hint-pulse 1.2s ease-in-out infinite; }
+
+@keyframes lock-glow {
+  0%, 100% { opacity: 0.85; }
+  50% { opacity: 1; }
+}
+.lock-glow { animation: lock-glow 1.6s ease-in-out infinite; }
+
+@keyframes lock-flash {
+  0% { filter: brightness(1.4); }
+  100% { filter: brightness(1); }
+}
+.lock-flash { animation: lock-flash 120ms ease-out forwards; }
+
+@keyframes line-clear-flash {
+  0% { filter: brightness(1.6) saturate(0.5); }
+  100% { filter: brightness(1) saturate(1); }
+}
+.line-clear-flash { animation: line-clear-flash 150ms ease-out forwards; }
